@@ -52,6 +52,7 @@ This log records what we did in response to each prompt in this workspace, in or
 | 44 | Requested a minimalist B2B SaaS redesign for the auth page and asked to add it to SDD. | Documented the design system in `docs/design/design-system.md` (`#F8F9F4` canvas, `#0F172A` primary, `#B4F02E`/`#84CC16` lime accents, `Inter` typography) and redesigned `upsc-tracker-frontend` (`index.html`, `src/index.css`, `src/App.tsx`). Re-verified `npm run build` and `npm run lint` (0 warnings, 0 errors). |
 | 45 | Asked how to sign up, hit invalid invite code, and asked if progress was logged. | Explained the `cmd/invite` flow, confirmed the existing `smoke-test@example.com` invite in PostgreSQL, and updated this progress log. |
 | 46 | Requested GitHub push, separate `pages/` folder, backend engineering guide, Atlas `schema.hcl`, and `add-subjects`. | Pushed all 3 public GitHub repos; archived `add-authentication`; added `backend-engineering-guide.md` and `schema.hcl`; refactored backend (`internal/router`, `internal/challenge`) and frontend (`src/pages/`, `src/components/`); proposed and implemented `add-subjects` end-to-end. |
+| 47 | Approved `add-study-and-test-sessions`. | Implemented `000003_add_slots` migration, `internal/session/` (study/test slots, pause/resume, 90s heartbeat grace, 20m pause auto-close, server-authoritative reconciliation), `TimerPage.tsx`, `contracts/openapi.yaml`, and integration tests. |
 
 ## Current project state
 

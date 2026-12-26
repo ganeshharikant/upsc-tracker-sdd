@@ -417,6 +417,178 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /api/v1/slots:
+    post:
+      summary: Start a new study or test slot (one active slot per user)
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartSlotRequest"
+      responses:
+        "201":
+          description: Slot started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlotEnvelope"
+        "400":
+          description: Validation error or invalid subject
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Another active slot already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/slots/active:
+    get:
+      summary: Get and reconcile the active slot (or null if none)
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Active slot or null
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [slot]
+                properties:
+                  slot:
+                    anyOf:
+                      - $ref: "#/components/schemas/Slot"
+                      - type: "null"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/slots/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    get:
+      summary: Get a slot by ID
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Slot details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlotEnvelope"
+
+  /api/v1/slots/{id}/pause:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    post:
+      summary: Pause a running study slot
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Study slot paused
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlotEnvelope"
+
+  /api/v1/slots/{id}/resume:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    post:
+      summary: Resume a paused study slot
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Study slot resumed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlotEnvelope"
+
+  /api/v1/slots/{id}/heartbeat:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    post:
+      summary: Record client presence for a running study slot
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Updated slot state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlotEnvelope"
+
+  /api/v1/slots/{id}/stop:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    post:
+      summary: Stop an active study or test slot
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                questions_attempted:
+                  type: [integer, "null"]
+                  minimum: 0
+      responses:
+        "200":
+          description: Slot completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlotEnvelope"
+
 components:
   securitySchemes:
     sessionCookie:
@@ -559,6 +731,79 @@ components:
       properties:
         subject:
           $ref: "#/components/schemas/Subject"
+
+    StartSlotRequest:
+      type: object
+      required: [slot_type, max_duration_seconds]
+      properties:
+        slot_type:
+          type: string
+          enum: [study, test]
+        subject_id:
+          type: [integer, "null"]
+          format: int64
+        title:
+          type: [string, "null"]
+        max_duration_seconds:
+          type: integer
+          minimum: 1
+
+    Slot:
+      type: object
+      required:
+        [id, user_id, challenge_id, slot_type, max_duration_seconds, status, started_at, last_seen_at, paused_seconds, active_seconds, remaining_seconds, created_at]
+      properties:
+        id:
+          type: integer
+          format: int64
+        user_id:
+          type: integer
+          format: int64
+        challenge_id:
+          type: integer
+          format: int64
+        subject_id:
+          type: [integer, "null"]
+          format: int64
+        subject_name:
+          type: [string, "null"]
+        slot_type:
+          type: string
+          enum: [study, test]
+        title:
+          type: [string, "null"]
+        max_duration_seconds:
+          type: integer
+        status:
+          type: string
+          enum: [running, paused, completed, auto_closed]
+        started_at:
+          type: string
+          format: date-time
+        ended_at:
+          type: [string, "null"]
+          format: date-time
+        last_seen_at:
+          type: string
+          format: date-time
+        paused_seconds:
+          type: integer
+        active_seconds:
+          type: integer
+        remaining_seconds:
+          type: integer
+        questions_attempted:
+          type: [integer, "null"]
+        created_at:
+          type: string
+          format: date-time
+
+    SlotEnvelope:
+      type: object
+      required: [slot]
+      properties:
+        slot:
+          $ref: "#/components/schemas/Slot"
 
     ErrorResponse:
       type: object
