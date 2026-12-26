@@ -58,6 +58,7 @@ This log records what we did in response to each prompt in this workspace, in or
 | 50 | Added 4 custom illustrations in `upsc-tracker-frontend/Images/` and asked to integrate them and update SDD guides & log. | Staged `timer.png`, `study_timer.png`, `test.png`, and `weekly_rankings.png` in `public/images/`, integrated them into `Navbar`, `HomePage`, `TimerPage`, `TestsPage`, `RankingPage`, and favicon; added `docs/design/frontend-engineering-guide.md` and updated `design-system.md`. |
 | 51 | Replaced desktop slide-out drawer with a floating vertical dark icon rail (`IconRail`). | Installed `lucide-react`, added `IconRail.tsx` (`#0F172A`, `#B4F02E` active state, hover tooltips, coral logout), removed the hamburger drawer from `Navbar.tsx`, added `96px` desktop left padding, kept mobile 5-tab `BottomNav`, and updated `frontend-engineering-guide.md`. |
 | 52 | Refined `IconRail` to auto-hide until left-edge hover and added a live sandglass timer on `/timer`. | Updated `IconRail` to slide out from off-screen on left-edge hover (`28px` trigger + lime edge indicator), added `SandglassTimer.tsx` synced to active slot progress, and updated SDD design docs. |
+| 53 | Requested visual graphs for heatmap and activity reports. | Updated `ActivityPage.tsx` with a 14-day stacked Study vs. Test bar graph, a 14-week interactive lime-intensity heatmap grid (click any day to open its Daily Report), and subject-wise horizontal bar graphs in Week/Month. |
 
 ## Current project state
 
