@@ -30,3 +30,12 @@ This document defines the visual design system for `upsc-tracker-frontend` so al
 - **Inputs:** `16px` vertical stack gap, `border-radius: 12px` (`rounded-xl`), `1px solid #E5E7EB`, focus ring `0 0 0 3px rgba(180, 240, 46, 0.45)` + `#84CC16` border.
 - **Primary CTA:** Full-width `#0F172A` button, white `600` text, `border-radius: 12px`, subtle hover darkening (`#020617`).
 - **Trust Footer:** Thin top divider (`#E5E7EB`) with side-by-side items (`Invite-only access`, `Encrypted auth`), each preceded by a `18px` `rounded-md` `#B4F02E` badge with a `#0F172A` checkmark.
+
+## 4. Visual Assets (`public/images/`)
+
+| File | Usage |
+| --- | --- |
+| `/images/timer.png` | App favicon, `Navbar` brand icon, **Start Study Slot** card icon |
+| `/images/study_timer.png` | `HomePage` hero illustration, `TimerPage` study mode header |
+| `/images/test.png` | **Start Mock Test** card icon, `TimerPage` test mode & `TestsPage` header |
+| `/images/weekly_rankings.png` | `RankingPage` header illustration |
