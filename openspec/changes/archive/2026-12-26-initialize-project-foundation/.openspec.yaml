@@ -1,0 +1,4 @@
+schema: spec-driven
+skip_specs: true
+created: 2026-12-26
+goal: Prepare the first implementation milestone without starting feature work
