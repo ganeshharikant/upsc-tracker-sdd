@@ -23,7 +23,8 @@ upsc-tracker-frontend/
 - Every page has a clean URL path synchronized via `window.history.pushState` and `popstate`:
   - Public: `/signup`, `/login`
   - Authenticated: `/home`, `/timer`, `/subjects`, `/tests`, `/activity`, `/ranking`, `/profile`
-- `BottomNav` exposes the 5 primary tabs (`Home`, `Tests`, `Activity`, `Ranking`, `Profile`); `Navbar` provides the hamburger navigation drawer for all 7 authenticated views plus `Log out`.
+- `BottomNav` exposes the 5 primary tabs (`Home`, `Tests`, `Activity`, `Ranking`, `Profile`) on mobile (`< 768px`).
+- `IconRail` renders a floating vertical dark icon rail (`#0F172A`, `64px` wide, `lucide-react` icons + hover tooltips + coral logout) on desktop/tablet (`>= 768px`), with `96px` left padding on the navbar and main content.
 
 ## 3. Static Image Assets
 
