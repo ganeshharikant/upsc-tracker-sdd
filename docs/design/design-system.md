@@ -39,3 +39,8 @@ This document defines the visual design system for `upsc-tracker-frontend` so al
 | `/images/study_timer.png` | `HomePage` hero illustration, `TimerPage` study mode header |
 | `/images/test.png` | **Start Mock Test** card icon, `TimerPage` test mode & `TestsPage` header |
 | `/images/weekly_rankings.png` | `RankingPage` header illustration |
+
+## 5. Motion & Glassmorphism Tokens
+
+- **Auto-hide Floating Sidebar (`IconRail`):** `rgba(15, 23, 42, 0.92)` with `backdrop-filter: blur(40px)`, `border-radius: 24px`, subtle left-edge lime pill indicator (`rgba(180, 240, 46, 0.7)`), and `0.35s cubic-bezier(0.4, 0, 0.2, 1)` slide-in on left-edge hover.
+- **Sandglass Timer (`SandglassTimer`):** `#0F172A` caps/outline, `#B4F02E` top sand bulb, `#84CC16` animated falling stream (`sandFall`) and bottom sand pile.

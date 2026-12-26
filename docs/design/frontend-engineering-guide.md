@@ -9,7 +9,7 @@ upsc-tracker-frontend/
 ├── public/
 │   └── images/           # Static PNG illustrations served at /images/*.png
 ├── src/
-│   ├── components/       # Shared UI chrome (Navbar + hamburger drawer, BottomNav)
+│   ├── components/       # Shared UI chrome (Navbar, IconRail, BottomNav, SandglassTimer)
 │   ├── pages/            # One file per screen (AuthPage, HomePage, TimerPage, SubjectsPage, TestsPage, ActivityPage, RankingPage, ProfilePage)
 │   ├── services/         # Typed HTTP client (api.ts) using credentials: 'include'
 │   ├── App.tsx           # Top-level session state & History API URL router
@@ -24,7 +24,8 @@ upsc-tracker-frontend/
   - Public: `/signup`, `/login`
   - Authenticated: `/home`, `/timer`, `/subjects`, `/tests`, `/activity`, `/ranking`, `/profile`
 - `BottomNav` exposes the 5 primary tabs (`Home`, `Tests`, `Activity`, `Ranking`, `Profile`) on mobile (`< 768px`).
-- `IconRail` renders a floating vertical dark icon rail (`#0F172A`, `64px` wide, `lucide-react` icons + hover tooltips + coral logout) on desktop/tablet (`>= 768px`), with `96px` left padding on the navbar and main content.
+- `IconRail` renders an auto-hidden floating glassmorphic sidebar (`rgba(15, 23, 42, 0.92)`, `260px` wide) off the left edge on desktop/tablet (`>= 768px`), sliding open smoothly on left-edge hover (`28px` trigger strip) to reveal `UPSC.200`, all 7 routes, and `Log out`.
+- `SandglassTimer` renders a live SVG hourglass on `/timer` synchronized to `active_seconds / max_duration_seconds`.
 
 ## 3. Static Image Assets
 
