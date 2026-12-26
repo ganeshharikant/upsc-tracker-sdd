@@ -589,6 +589,126 @@ paths:
               schema:
                 $ref: "#/components/schemas/SlotEnvelope"
 
+  /api/v1/tests:
+    get:
+      summary: List user's test slots and analysis status
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: List of test slots
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tests]
+                properties:
+                  tests:
+                    type: array
+                    items:
+                      type: object
+
+  /api/v1/slots/{id}/analysis:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    post:
+      summary: Submit one-time immutable detailed analysis for a finished test slot
+      security:
+        - sessionCookie: []
+      responses:
+        "201":
+          description: Analysis submitted
+        "409":
+          description: Analysis already submitted or test not finished
+
+  /api/v1/reports/daily:
+    get:
+      summary: Get IST daily report for self or another challenge participant
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: date
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: user_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: Daily report
+
+  /api/v1/reports/weekly:
+    get:
+      summary: Get IST weekly report with subject breakdown
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Weekly report
+
+  /api/v1/reports/monthly:
+    get:
+      summary: Get IST monthly report with subject breakdown
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Monthly report
+
+  /api/v1/reports/heatmap:
+    get:
+      summary: Get IST activity heatmap for self or another challenge participant
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: user_id
+          in: query
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: Challenge heatmap
+
+  /api/v1/rankings/weekly:
+    get:
+      summary: Get Monday-Sunday IST weekly leaderboard
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [hours, slots]
+      responses:
+        "200":
+          description: Weekly leaderboard
+
+  /api/v1/rankings/history:
+    get:
+      summary: Get previous weeks' rankings in IST
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [hours, slots]
+      responses:
+        "200":
+          description: Weekly ranking history
+
 components:
   securitySchemes:
     sessionCookie:

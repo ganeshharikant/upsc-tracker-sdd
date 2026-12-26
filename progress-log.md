@@ -53,13 +53,14 @@ This log records what we did in response to each prompt in this workspace, in or
 | 45 | Asked how to sign up, hit invalid invite code, and asked if progress was logged. | Explained the `cmd/invite` flow, confirmed the existing `smoke-test@example.com` invite in PostgreSQL, and updated this progress log. |
 | 46 | Requested GitHub push, separate `pages/` folder, backend engineering guide, Atlas `schema.hcl`, and `add-subjects`. | Pushed all 3 public GitHub repos; archived `add-authentication`; added `backend-engineering-guide.md` and `schema.hcl`; refactored backend (`internal/router`, `internal/challenge`) and frontend (`src/pages/`, `src/components/`); proposed and implemented `add-subjects` end-to-end. |
 | 47 | Approved `add-study-and-test-sessions`. | Implemented `000003_add_slots` migration, `internal/session/` (study/test slots, pause/resume, 90s heartbeat grace, 20m pause auto-close, server-authoritative reconciliation), `TimerPage.tsx`, `contracts/openapi.yaml`, and integration tests. |
+| 48 | Approved `add-test-analysis-and-reports` and asked to keep the progress log updated. | Implemented `000004_add_test_analyses` migration, `internal/test/`, `internal/report/`, `internal/ranking/` (IST daily/weekly/monthly reports, heatmap, weekly leaderboard with shared ranks, weekly history), `TestsPage.tsx`, `ActivityPage.tsx`, `RankingPage.tsx`, updated `HomePage.tsx` & `BottomNav.tsx`, updated `contracts/openapi.yaml`, and added integration tests. |
 
 ## Current project state
 
-- **SDD:** `planner.md`, `decision-pending.md`, `docs/design/design-system.md`, `contracts/openapi.yaml`, product summaries, database/API drafts, and OpenSpec are in `upsc-tracker-sdd`.
-- **Frontend:** `upsc-tracker-frontend` has the redesigned `UPSC.200` Sign up, Sign in, Home placeholder, Profile + avatar upload, bottom navigation, and Vite `/api` + `/health` proxy. `npm run build` and `npm run lint` passed with 0 warnings/errors.
-- **Backend:** `upsc-tracker-backend` has PostgreSQL migrations (`000001_init_auth`), `cmd/migrate`, `cmd/invite`, `/api/v1/auth/*`, `/api/v1/users/me*`, `/api/v1/users/{id}/avatar`, and `/api/v1/challenges/current`. `go test -v ./...` (`TestHealth`, `TestAuthAndProfileIntegration`) passed against Docker Postgres on `localhost:5433`.
-- **OpenSpec:** `initialize-project-foundation` is archived; all tasks in `openspec/changes/add-authentication/tasks.md` are complete and ready to archive after your review.
+- **SDD:** `planner.md`, `decision-pending.md`, `docs/architecture/backend-engineering-guide.md`, `docs/architecture/schema.hcl`, `docs/design/design-system.md`, `contracts/openapi.yaml`, and OpenSpec are in `upsc-tracker-sdd`.
+- **Frontend:** `upsc-tracker-frontend` implements all 9 MVP views (`AuthPage`, `HomePage`, `TimerPage`, `SubjectsPage`, `TestsPage`, `ActivityPage`, `RankingPage`, `ProfilePage`) under `src/pages/` with 5-tab `BottomNav`.
+- **Backend:** `upsc-tracker-backend` implements layered modules (`auth`, `user`, `challenge`, `subject`, `session`, `test`, `report`, `ranking`, `router`) and 4 SQL migrations on Docker Postgres (`localhost:5433`).
+- **OpenSpec:** `initialize-project-foundation`, `add-authentication`, `add-subjects`, and `add-study-and-test-sessions` are archived; `add-test-analysis-and-reports` tasks are complete and ready to archive.
 - **Git:** new/updated files in the three repositories have not been committed yet.
 
 ## How to maintain this log
